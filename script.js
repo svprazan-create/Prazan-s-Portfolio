@@ -162,10 +162,16 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.15
+    threshold: 0.05
   });
 
-  revealElements.forEach(el => revealObserver.observe(el));
+  revealElements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < (window.innerHeight || document.documentElement.clientHeight)) {
+      el.classList.add('active');
+    }
+    revealObserver.observe(el);
+  });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -691,43 +697,6 @@ CERTIFICATIONS:
 
 /* -------------------------------------------------------------------------- */
 /* 8. Contact Form Handling & Validation                                      */
-/* -------------------------------------------------------------------------- */
-function initContactForm() {
-  const contactForm = document.getElementById('contact-form');
-  if (!contactForm) return;
-
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('form-name')?.value.trim();
-    const email = document.getElementById('form-email')?.value.trim();
-    const subject = document.getElementById('form-subject')?.value.trim();
-    const message = document.getElementById('form-message')?.value.trim();
-
-    if (!name || !email || !subject || !message) {
-      showToast('Please fill in all required fields.', 'error');
-      return;
-    }
-
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    if (submitBtn) {
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-      submitBtn.disabled = true;
-
-      setTimeout(() => {
-        submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
-        showToast('Thank you, ' + name + '! Your message has been sent successfully.');
-        contactForm.reset();
-
-        setTimeout(() => {
-          submitBtn.innerHTML = originalText;
-          submitBtn.disabled = false;
-        }, 3000);
-      }, 1200);
-    }
-  });
-}
 
 /* -------------------------------------------------------------------------- */
 /* 9. Back to Top Floating Button                                             */
